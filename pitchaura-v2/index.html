@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitchaura V2 | The 48h AI Investor Gauntlet</title>
+    <meta name="description"
+        content="Face AI Investors in a high-stakes, 48-hour pitch simulation. Master the aura of the pitch.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="aura-bg"></div>
+    <div class="noise-overlay"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">PITCH<span>AURA</span></div>
+        <div class="nav-actions">
+            <button id="boardroom-live-btn" class="badge btn-aura-trigger"
+                style="margin-bottom: 0; cursor: pointer; border: none; outline: none; background: rgba(112, 0, 255, 0.2);">BOARDROOM
+                LIVE</button>
+        </div>
+    </nav>
+
+    <main id="app-root">
+        <!-- SCREEN 1: THE PITCH -->
+        <div id="screen-1" class="screen-container">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="badge">PHASE 1: THE PITCH</div>
+                    <h1>Where Founders Forge <span class="text-gradient">The Future</span></h1>
+                    <p class="hero-sub">The boardroom is open. Deliver your vision to the panel.</p>
+
+                    <!-- ELENA CHARACTER PANEL MOVED TO CENTER -->
+                    <div class="hero-character centered-elena">
+                        <div class="elena-card glass-morphism">
+                            <div class="elena-header">
+                                <span class="elena-title">LEAD JUSTICE</span>
+                                <span class="elena-name">ELENA</span>
+                            </div>
+                            <div class="elena-display">
+                                <img src="elena_idle.png" alt="Elena Character" class="elena-image elena-dynamic-img">
+                            </div>
+                            <div class="elena-footer">
+                                <div class="status-indicator" id="elena-status">
+                                    <span class="pulse-dot"></span>
+                                    READY FOR PITCH
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pitch-input-container glass-morphism">
+                        <div class="pitch-text-header">
+                            <label>DESCRIBE YOUR BUSINESS MODEL</label>
+                        </div>
+                        <textarea id="user-pitch" placeholder="Describe your business model and vision..."></textarea>
+                        <div id="word-counter" class="word-counter">Words: 0</div>
+                        <button class="btn-launch" id="main-action-btn" onclick="submitPitch()">
+                            <span class="btn-text">DELIVER PITCH</span>
+                            <span class="btn-aura"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SCREEN 2: THE BOARDROOM -->
+        <div id="screen-2" class="screen-container hidden">
+            <section class="boardroom-section">
+                <div class="boardroom-header">
+                    <div class="badge">PHASE 2: THE BOARDROOM</div>
+                    <h2>The Sequential Interrogation</h2>
+                </div>
+
+                <div id="investor-analysis-container" class="investor-analysis-container glass-morphism">
+                    <div class="analysis-header">
+                        <label>AI INVESTOR AUDIT IN PROGRESS...</label>
+                        <span id="analysis-percent">0%</span>
+                    </div>
+                    <div class="analysis-bar-bg">
+                        <div id="analysis-fill" class="analysis-fill"></div>
+                    </div>
+                </div>
+
+                <div class="boardroom-layout centered-layout">
+                    <!-- CENTERED ELENA IN PHASE 2 -->
+                    <div class="hero-character centered-elena">
+                        <div class="elena-card glass-morphism">
+                            <div class="elena-header">
+                                <span class="elena-title">LEAD JUSTICE</span>
+                                <span class="elena-name">ELENA</span>
+                            </div>
+                            <div class="elena-display">
+                                <img src="elena_idle.png" alt="Elena Character" class="elena-image elena-dynamic-img">
+                            </div>
+                            <div class="elena-footer">
+                                <div class="status-indicator" id="elena-status">
+                                    <span class="pulse-dot"></span>
+                                    OBSERVING
+                                </div>
+                                <!-- NEW INTEREST HEAT BAR -->
+                                <div class="heat-bar-container"
+                                    style="margin-top: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px; height: 10px; overflow: hidden;">
+                                    <div id="session-heat-bar"
+                                        style="height: 100%; width: 50%; background: linear-gradient(90deg, #ff3366, #ffaa00, #00ffcc); transition: width 0.5s ease;">
+                                    </div>
+                                </div>
+                                <div
+                                    style="text-align: center; font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem;">
+                                    ROOM INTEREST</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE INVESTOR CARD (CYNTHIA ETC.) -->
+                    <div class="shark-panel-grid" id="shark-panel">
+                        <!-- Sharks injected here -->
+                    </div>
+                </div>
+
+                <!-- VERDICT OVERLAY -->
+                <div id="verdict-overlay" class="verdict-overlay hidden">
+                    <div id="verdict-content" style="z-index: 10; display: flex; flex-direction: column; align-items: center;">
+                        <div class="verdict-grade" id="verdict-grade">HOT DEAL</div>
+                        <div class="verdict-sub" id="verdict-sub">The Boardroom has spoken.</div>
+                        <button class="btn-launch" id="retry-btn" onclick="location.reload()">RETRY SESSION</button>
+                    </div>
+
+                    <div id="victory-handshake-container" class="hidden" style="z-index: 11; width: 100%; max-width: 600px; text-align: center;">
+                        <img src="handshake.png" class="handshake-anim" style="width: 100%; border-radius: 20px; box-shadow: 0 0 50px rgba(0, 255, 204, 0.5); margin-bottom: 2rem;">
+                    </div>
+
+                    <!-- TERM SHEET LAYER -->
+                    <div id="term-sheet-layer" class="term-sheet-layer hidden">
+                        <div class="term-sheet-paper">
+                            <h3>OFFICIAL TERM SHEET</h3>
+                            <div class="term-details">
+                                <p><strong>Founder:</strong> Authorized</p>
+                                <p><strong>Investment:</strong> SECURED</p>
+                                <p><strong>Status:</strong> HOT DEAL</p>
+                            </div>
+                            <div class="signature-section">
+                                <div class="signature-text" id="elena-signature">Elena - Lead Justice</div>
+                                <div class="signature-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="response-area glass-morphism">
+                    <textarea id="response-input" placeholder="Address the panel's concerns..."></textarea>
+                    <button class="btn-launch" id="respond-button">
+                        <span class="btn-text">RESPOND TO INVESTOR</span>
+                        <span class="btn-aura"></span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- SCREEN 3: THE ASK -->
+        <div id="screen-3" class="screen-container hidden">
+            <section class="ask-section">
+                <div class="ask-content glass-morphism">
+                    <div class="badge">PHASE 3: THE INVESTMENT ASK</div>
+                    <h1>Secure The <span class="text-gradient">Capital</span></h1>
+                    <p class="hero-sub">The panel has heard enough. Now, what is the price of your vision?</p>
+
+                    <div class="pitch-meta-inputs">
+                        <div class="input-group">
+                            <label>ASK AMOUNT ($)</label>
+                            <input type="number" id="ask-amount" placeholder="e.g. 500,000" value="500000">
+                        </div>
+                        <div class="input-group">
+                            <label>EQUITY (%)</label>
+                            <input type="number" id="ask-equity" placeholder="e.g. 10" value="10">
+                        </div>
+                        <div class="input-group valuation-group">
+                            <label>CALCULATED VALUATION ($)</label>
+                            <input type="text" id="calculated-valuation" value="$5,000,000" readonly>
+                        </div>
+                    </div>
+
+                    <div id="investor-verdict-summary" class="verdict-summary">
+                        <!-- Summary of which sharks are still in -->
+                    </div>
+
+                    <button class="btn-launch" onclick="finalizeDeal()">
+                        <span class="btn-text">FINALIZE INVESTMENT</span>
+                        <span class="btn-aura"></span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <audio id="applause-audio" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+    <audio id="scratch-audio" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio> <!-- Using a placeholder since real asset might be missing -->
+    <script src="investorEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
